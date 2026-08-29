@@ -9,6 +9,9 @@ jobs:
   build-and-publish:
     name: Build package and publish to PyPI
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/img-cli
     permissions:
       id-token: write  # Required for PyPI Trusted Publishing (OIDC)
       contents: read
@@ -41,6 +44,4 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
-          # If using API token instead of OIDC Trusted Publishing, secrets.PYPI_API_TOKEN will be used
-          password: ${{ secrets.PYPI_API_TOKEN }}
           skip-existing: true
